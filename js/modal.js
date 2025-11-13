@@ -28,7 +28,10 @@ const modalTimer = setTimeout(() => {
 }, 10000);
 
 function showModalByScroll() {
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+  if (
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 1
+  ) {
     openModal();
     clearTimeout(modalTimer);
     window.removeEventListener("scroll", showModalByScroll);

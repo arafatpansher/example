@@ -29,3 +29,31 @@ tabItemsContainer.onclick = (event) => {
     });
   }
 };
+
+const somInput = document.getElementById("som");
+const usdInput = document.getElementById("usd");
+const eurInput = document.getElementById("eur");
+
+somInput.addEventListener("input", async () => {
+  const somValue = parseFloat(somInput.value);
+  if (isNaN(somValue)) {
+    usdInput.value = "";
+    eurInput.value = "";
+    return;
+  }
+
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/KGS");
+    const data = await res.json();
+
+    const usdRate = data.rates.USD;
+    const eurRate = data.rates.EUR;
+
+    usdInput.value = (somValue * usdRate).toFixed(2);
+    eurInput.value = (somValue * eurRate).toFixed(2);
+  } catch (err) {
+    console.error("Error fetching exchange rates:", err);
+    usdInput.value = "Error";
+    eurInput.value = "Error";
+  }
+});
